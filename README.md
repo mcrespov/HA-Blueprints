@@ -42,6 +42,14 @@ Ejecuta las acciones que elijas cuando el SAI pasa a batería, cuando vuelve la 
 
 Fichero: [`ups-power-alerts.yaml`](ups-power-alerts.yaml)
 
+## Cierre de persianas por fases respetando lo manual
+
+Baja las persianas en tres pasos: uno respecto a la puesta de sol, otro después y un cierre a hora fija. Cada paso solo mueve las persianas que siguen donde las dejó el anterior: si alguien ha bajado una a mano, no la toca. Nunca sube persianas. Necesita persianas que informen de `current_position`.
+
+[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fstaged-cover-closing.yaml)
+
+Fichero: [`staged-cover-closing.yaml`](staged-cover-closing.yaml)
+
 ## Instalación manual
 
 En Home Assistant: **Ajustes → Automatizaciones y escenas → Blueprints → Importar blueprint**, y pega la URL del fichero.

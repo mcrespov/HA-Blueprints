@@ -1,0 +1,142 @@
+blueprint:
+  name: Staged blind closing that respects manual changes
+  description: >
+    Lowers blinds in three steps in the evening: a first step relative to
+    sunset, a second one after sunset and a final close at a fixed time.
+
+    With "Respect manual changes" on, each step only moves the blinds that are
+    still where the previous step left them (or higher). A blind someone has
+    lowered by hand is left alone. Blinds are never raised.
+
+    Requires covers that report `current_position`.
+  domain: automation
+  author: Manuel Crespo
+  source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/staged-cover-closing.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    covers:
+      name: Blinds
+      description: Covers with position support
+      selector:
+        entity:
+          domain: cover
+          multiple: true
+    respect_manual:
+      name: Respect manual changes
+      description: >
+        Only move a blind if it is still at (or above) the position the
+        previous step set. Off: move every blind that is above the step's target.
+      default: true
+      selector:
+        boolean:
+    step1_section:
+      name: Step 1 - evening
+      icon: mdi:weather-sunset-down
+      input:
+        step1_offset:
+          name: Offset from sunset
+          description: Negative means before sunset
+          default:
+            hours: -1
+            minutes: 0
+            seconds: 0
+          selector:
+            duration:
+              enable_negative: true
+        step1_position:
+          name: Position
+          default: 60
+          selector:
+            number:
+              min: 0
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+    step2_section:
+      name: Step 2 - night
+      icon: mdi:weather-night
+      input:
+        step2_offset:
+          name: Offset from sunset
+          default:
+            hours: 1
+            minutes: 30
+            seconds: 0
+          selector:
+            duration:
+              enable_negative: true
+        step2_position:
+          name: Position
+          default: 36
+          selector:
+            number:
+              min: 0
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+    step3_section:
+      name: Step 3 - close
+      icon: mdi:window-shutter
+      input:
+        step3_time:
+          name: Time
+          default: "23:30:00"
+          selector:
+            time:
+        step3_position:
+          name: Position
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+
+mode: single
+
+variables:
+  covers: !input covers
+  respect_manual: !input respect_manual
+  positions:
+    step1: !input step1_position
+    step2: !input step2_position
+    step3: !input step3_position
+  target: "{{ positions[trigger.id] | int }}"
+  previous: "{{ {'step1': target, 'step2': positions.step1, 'step3': positions.step2}[trigger.id] | int }}"
+  # A blind moves when its position is above this value.
+  threshold: "{{ (previous - 1) if (respect_manual and trigger.id != 'step1') else target }}"
+
+triggers:
+  - trigger: sun
+    event: sunset
+    offset: !input step1_offset
+    id: step1
+  - trigger: sun
+    event: sunset
+    offset: !input step2_offset
+    id: step2
+  - trigger: time
+    at: !input step3_time
+    id: step3
+
+actions:
+  - repeat:
+      for_each: "{{ covers if covers is list else [covers] }}"
+      sequence:
+        - if:
+            - alias: Blind reports a position above the threshold
+              condition: template
+              value_template: >
+                {{ state_attr(repeat.item, 'current_position') is number
+                   and state_attr(repeat.item, 'current_position') | int > threshold | int }}
+          then:
+            - action: cover.set_cover_position
+              target:
+                entity_id: "{{ repeat.item }}"
+              data:
+                position: "{{ target }}"
