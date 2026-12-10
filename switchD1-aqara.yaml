@@ -16,7 +16,7 @@ blueprint:
       description: Condition to test before handling a button press
       default: []
       selector:
-        action:
+        condition:
     left_click:
       name: Left Click
       default: []
