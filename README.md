@@ -26,6 +26,14 @@ Asigna acciones a pulsación simple, doble y larga de cada botón y de los dos a
 
 Fichero: [`switchD1-aqara.yaml`](switchD1-aqara.yaml)
 
+## Volumen de los altavoces de día y de noche
+
+Pone un volumen a una hora de la mañana y otro más bajo por la noche, en uno o varios altavoces. Vale para cualquier `media_player`: Echo, Sonos, Google, Chromecast…
+
+[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fspeaker-volume-day-night.yaml)
+
+Fichero: [`speaker-volume-day-night.yaml`](speaker-volume-day-night.yaml)
+
 ## Instalación manual
 
 En Home Assistant: **Ajustes → Automatizaciones y escenas → Blueprints → Importar blueprint**, y pega la URL del fichero.

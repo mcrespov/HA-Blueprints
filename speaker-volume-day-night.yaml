@@ -1,0 +1,78 @@
+blueprint:
+  name: Speaker volume by time of day
+  description: >
+    Sets the volume of one or more speakers at two times of day: a daytime
+    volume in the morning and a lower one at night. Works with any media
+    player (Echo, Sonos, Google, Chromecast...).
+  domain: automation
+  author: Manuel Crespo
+  source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/speaker-volume-day-night.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    speakers:
+      name: Speakers
+      description: Media players whose volume will be set
+      selector:
+        target:
+          entity:
+            domain: media_player
+    day_section:
+      name: Day
+      icon: mdi:white-balance-sunny
+      input:
+        day_time:
+          name: Day starts at
+          default: "09:00:00"
+          selector:
+            time:
+        day_volume:
+          name: Day volume
+          default: 50
+          selector:
+            number:
+              min: 0
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+    night_section:
+      name: Night
+      icon: mdi:weather-night
+      input:
+        night_time:
+          name: Night starts at
+          default: "00:00:00"
+          selector:
+            time:
+        night_volume:
+          name: Night volume
+          default: 20
+          selector:
+            number:
+              min: 0
+              max: 100
+              step: 1
+              unit_of_measurement: "%"
+              mode: slider
+
+mode: single
+
+variables:
+  day_volume: !input day_volume
+  night_volume: !input night_volume
+
+triggers:
+  - trigger: time
+    at: !input day_time
+    id: day
+  - trigger: time
+    at: !input night_time
+    id: night
+
+actions:
+  - action: media_player.volume_set
+    target: !input speakers
+    data:
+      volume_level: >
+        {{ ((day_volume if trigger.id == 'day' else night_volume) | float(0)) / 100 }}
