@@ -2,6 +2,8 @@ blueprint:
   name: Aqara D1 Wireless Remote Switch (Double)
   description: Add support D1 with original Xiaomi Gateway 3
   domain: automation
+  homeassistant:
+    min_version: "2024.10.0"
   source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/switchD1-aqara.yaml
   input:
     remote:
@@ -66,14 +68,14 @@ blueprint:
 mode: restart
 max_exceeded: silent
 
-trigger:
-  platform: state
-  entity_id: !input remote
-  attribute: action
+triggers:
+  - trigger: state
+    entity_id: !input remote
+    attribute: action
 
-condition: !input condition
+conditions: !input condition
 
-action:
+actions:
   - variables:
       command: "{{ trigger.to_state.state }}"
   - choose:
