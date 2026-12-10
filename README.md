@@ -1,59 +1,35 @@
-# Blueprints para Home Assistant
+# Home Assistant Blueprints
 
-Blueprints de automatización para Home Assistant. Requieren la versión 2024.10 o posterior.
+[Leer en español](README.es.md)
 
-## Aviso por Alexa de puerta abierta
+Automation blueprints for [Home Assistant](https://www.home-assistant.io/), born from automations
+running in real homes. All of them need **Home Assistant 2024.10 or later**.
 
-Repite un mensaje en los Echo mientras la puerta sigue abierta y dice otro al cerrarla. Necesita la integración Alexa Media Player (HACS).
+| Blueprint | What it does | Needs | Import |
+|---|---|---|---|
+| [Staged blind closing](docs/staged-cover-closing.md) | Lowers blinds in three evening steps, leaving alone any blind lowered by hand. | Position-aware covers | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fstaged-cover-closing.yaml) |
+| [UPS power outage alerts](docs/ups-power-alerts.md) | Your actions on power cut, power back and low UPS battery. | NUT or any UPS status sensor | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fups-power-alerts.yaml) |
+| [Speaker volume by time of day](docs/speaker-volume-day-night.md) | Day and night volume on any media player. | Any `media_player` | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fspeaker-volume-day-night.yaml) |
+| [Door open TTS announcer](docs/notification_open_door.md) | Repeats an Alexa announcement while a door stays open. | Alexa Media Player (HACS) | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fnotification_open_door.yaml) |
+| [Door-activated light after sunset](docs/switch-on-when-door-opened-after-sunset.md) | Turns a switch or light on when a door opens at night. | Door `binary_sensor` | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fswitch-on-when-door-opened-after-sunset.yaml) |
+| [Aqara D1 double remote](docs/switchD1-aqara.md) | Actions for every press of the Aqara D1 double switch. | Xiaomi Gateway 3 (HACS) | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2FswitchD1-aqara.yaml) |
 
-[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fnotification_open_door.yaml)
+Each blueprint has its own page in [`docs/`](docs/) with every input, its default and how it behaves.
 
-Fichero: [`notification_open_door.yaml`](notification_open_door.yaml)
+## Installing
 
-## Luz al abrir la puerta de noche
+- **One click:** use the *Import* button of the blueprint.
+- **Manually:** in Home Assistant go to **Settings → Automations & scenes → Blueprints →
+  Import blueprint** and paste the URL of the `.yaml` file.
 
-Enciende un interruptor o una luz al abrir la puerta con el sol bajo el horizonte y lo apaga un tiempo después de cerrarla.
+To update a blueprint later, open its menu in the Blueprints list and choose **Re-import blueprint**.
+See the [changelog](CHANGELOG.md) before updating.
 
-[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fswitch-on-when-door-opened-after-sunset.yaml)
+## Issues
 
-Fichero: [`switch-on-when-door-opened-after-sunset.yaml`](switch-on-when-door-opened-after-sunset.yaml)
+Found a bug? [Open an issue](https://github.com/mcrespov/HA-Blueprints/issues/new/choose) with your
+Home Assistant version and the automation trace.
 
-## Mando Aqara D1 doble
+## License
 
-Asigna acciones a pulsación simple, doble y larga de cada botón y de los dos a la vez. Para el mando conectado con Xiaomi Gateway 3.
-
-[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2FswitchD1-aqara.yaml)
-
-Fichero: [`switchD1-aqara.yaml`](switchD1-aqara.yaml)
-
-## Volumen de los altavoces de día y de noche
-
-Pone un volumen a una hora de la mañana y otro más bajo por la noche, en uno o varios altavoces. Vale para cualquier `media_player`: Echo, Sonos, Google, Chromecast…
-
-[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fspeaker-volume-day-night.yaml)
-
-Fichero: [`speaker-volume-day-night.yaml`](speaker-volume-day-night.yaml)
-
-## Avisos de corte de luz con el SAI
-
-Ejecuta las acciones que elijas cuando el SAI pasa a batería, cuando vuelve la luz y cuando la batería del SAI baja del umbral. Pensado para la integración NUT; en las acciones se pueden usar las variables `ups_status` y `battery_level`.
-
-[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fups-power-alerts.yaml)
-
-Fichero: [`ups-power-alerts.yaml`](ups-power-alerts.yaml)
-
-## Cierre de persianas por fases respetando lo manual
-
-Baja las persianas en tres pasos: uno respecto a la puesta de sol, otro después y un cierre a hora fija. Cada paso solo mueve las persianas que siguen donde las dejó el anterior: si alguien ha bajado una a mano, no la toca. Nunca sube persianas. Necesita persianas que informen de `current_position`.
-
-[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fstaged-cover-closing.yaml)
-
-Fichero: [`staged-cover-closing.yaml`](staged-cover-closing.yaml)
-
-## Instalación manual
-
-En Home Assistant: **Ajustes → Automatizaciones y escenas → Blueprints → Importar blueprint**, y pega la URL del fichero.
-
-## Licencia
-
-MIT
+[MIT](LICENSE)
