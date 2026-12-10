@@ -2,7 +2,7 @@ blueprint:
   name: Aqara D1 Wireless Remote Switch (Double)
   description: Add support D1 with original Xiaomi Gateway 3
   domain: automation
-  source_url: https://github.com/ZeroKing666/HS-Blueprints
+  source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/switchD1-aqara.yaml
   input:
     remote:
       name: Remote
