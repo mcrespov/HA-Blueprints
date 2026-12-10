@@ -1,6 +1,6 @@
 blueprint:
   name: Door Sensor-activated switch
-  description: Turn on a switch when door is opened after sunset.
+  description: Turn on a switch or light when a door is opened after sunset.
   source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/switch-on-when-door-opened-after-sunset.yaml
   domain: automation
   input:
@@ -9,12 +9,17 @@ blueprint:
       selector:
         entity:
           domain: binary_sensor
+          device_class:
+            - door
+            - garage_door
     light_target:
-      name: Switch
+      name: Switch or light
       selector:
         target:
           entity:
-            domain: switch
+            domain:
+              - switch
+              - light
     door_closed_wait:
       name: Wait time
       description: Time to leave the switch on after door is closed
@@ -40,10 +45,10 @@ condition:
   entity_id: sun.sun
   state: below_horizon
 action:
-- service: switch.turn_on
+- service: homeassistant.turn_on
   target: !input 'light_target'
 - alias: Wait until the door is closed (returns at once if it already is)
   wait_template: "{{ is_state(door_sensor, 'off') }}"
 - delay: !input 'door_closed_wait'
-- service: switch.turn_off
+- service: homeassistant.turn_off
   target: !input 'light_target'
