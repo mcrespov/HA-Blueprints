@@ -13,17 +13,22 @@ blueprint:
           device_class: door
     speaker_target:
       name: Speaker
-      description: Entity to announce event on
+      description: Alexa device(s) to announce the event on
       selector:
-        target:
-          entity:
-            domain: media_player
+        entity:
+          integration: alexa_media
+          domain: media_player
+          multiple: true
     announcement_message:
       name: Announcement message
-      description: What to say when door is opened
+      description: What to say while the door is open
+      selector:
+        text:
     final_message:
       name: Final message
-      description: What to say when door is closed  
+      description: What to say when the door is closed
+      selector:
+        text:
     cooldown:
       name: Announcement cooldown
       description: The minimum time needed in between announcements
