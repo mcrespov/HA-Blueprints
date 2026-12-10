@@ -34,6 +34,14 @@ Pone un volumen a una hora de la mañana y otro más bajo por la noche, en uno o
 
 Fichero: [`speaker-volume-day-night.yaml`](speaker-volume-day-night.yaml)
 
+## Avisos de corte de luz con el SAI
+
+Ejecuta las acciones que elijas cuando el SAI pasa a batería, cuando vuelve la luz y cuando la batería del SAI baja del umbral. Pensado para la integración NUT; en las acciones se pueden usar las variables `ups_status` y `battery_level`.
+
+[![Importar en Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmcrespov%2FHA-Blueprints%2Fblob%2Fmain%2Fups-power-alerts.yaml)
+
+Fichero: [`ups-power-alerts.yaml`](ups-power-alerts.yaml)
+
 ## Instalación manual
 
 En Home Assistant: **Ajustes → Automatizaciones y escenas → Blueprints → Importar blueprint**, y pega la URL del fichero.
