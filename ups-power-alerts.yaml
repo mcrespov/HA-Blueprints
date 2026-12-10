@@ -1,0 +1,112 @@
+blueprint:
+  name: UPS power outage alerts
+  description: >
+    Runs your own actions when the UPS switches to battery (power cut), when
+    mains power comes back, and when the UPS battery drops below a threshold.
+    Made for the Network UPS Tools (NUT) integration, but any UPS with a
+    status sensor works. Inside the actions you can use the variables
+    `ups_status` and `battery_level` in templates.
+  domain: automation
+  author: Manuel Crespo
+  source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/ups-power-alerts.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    ups_section:
+      name: UPS
+      icon: mdi:power-plug-battery
+      input:
+        status_sensor:
+          name: Status sensor
+          description: UPS status sensor (in NUT, the "Status" sensor)
+          selector:
+            entity:
+              domain: sensor
+        on_battery_state:
+          name: On-battery state
+          description: Exact state of the status sensor while running on battery
+          default: On Battery
+          selector:
+            text:
+        battery_sensor:
+          name: Battery charge sensor
+          selector:
+            entity:
+              domain: sensor
+              device_class: battery
+        low_battery:
+          name: Low battery threshold
+          default: 15
+          selector:
+            number:
+              min: 1
+              max: 99
+              step: 1
+              unit_of_measurement: "%"
+    actions_section:
+      name: Actions
+      icon: mdi:bell-ring
+      input:
+        on_power_lost:
+          name: When the power goes out
+          default: []
+          selector:
+            action:
+        on_power_restored:
+          name: When the power comes back
+          default: []
+          selector:
+            action:
+        on_low_battery:
+          name: When the UPS battery is low
+          default: []
+          selector:
+            action:
+
+mode: queued
+max: 5
+
+variables:
+  status_sensor: !input status_sensor
+  battery_sensor: !input battery_sensor
+  ups_status: "{{ states(status_sensor) }}"
+  battery_level: "{{ states(battery_sensor) }}"
+
+triggers:
+  - trigger: state
+    entity_id: !input status_sensor
+    to: !input on_battery_state
+    id: power_lost
+  - trigger: state
+    entity_id: !input status_sensor
+    from: !input on_battery_state
+    not_to:
+      - unavailable
+      - unknown
+    id: power_restored
+  - trigger: numeric_state
+    entity_id: !input battery_sensor
+    below: !input low_battery
+    id: low_battery
+
+conditions:
+  - alias: Ignore a low-battery reading that only comes from the sensor reconnecting
+    condition: template
+    value_template: >
+      {{ trigger.id != 'low_battery'
+         or trigger.from_state.state not in ['unavailable', 'unknown'] }}
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: power_lost
+        sequence: !input on_power_lost
+      - conditions:
+          - condition: trigger
+            id: power_restored
+        sequence: !input on_power_restored
+      - conditions:
+          - condition: trigger
+            id: low_battery
+        sequence: !input on_low_battery
