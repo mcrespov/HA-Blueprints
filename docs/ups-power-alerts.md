@@ -26,7 +26,7 @@ Blueprint file: [`ups-power-alerts.yaml`](../ups-power-alerts.yaml)
 
 ## How it behaves
 
-- **Power lost** fires when the status sensor changes to the *On-battery state* (`On Battery` by default; check the exact text in **Developer tools → States**).
+- **Power lost** fires when the status sensor changes to the *On-battery state* (`On Battery` by default; check the exact text in **Tools → States** (*Developer tools* before 2026.8)).
 - **Power restored** fires when the status leaves that state for anything except `unavailable`/`unknown`, so `Online` and `Online Charging` both count.
 - **Low battery** fires when the charge drops below the threshold. A reading right after the sensor comes back from `unavailable` is ignored, so a restart does not trigger it.
 
