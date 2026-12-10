@@ -1,7 +1,7 @@
 blueprint:
   name: Door Sensor-activated switch
   description: Turn on a switch when door is opened after sunset.
-  source_url: https://github.com/ZeroKing666/HS-Blueprints
+  source_url: https://github.com/mcrespov/HA-Blueprints/blob/main/switch-on-when-door-opened-after-sunset.yaml
   domain: automation
   input:
     doorsensor_entity:
