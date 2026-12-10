@@ -26,8 +26,10 @@ blueprint:
           unit_of_measurement: seconds
           mode: slider
           step: 1.0
-mode: single
+mode: restart
 max_exceeded: silent
+variables:
+  door_sensor: !input 'doorsensor_entity'
 trigger:
   platform: state
   entity_id: !input 'doorsensor_entity'
@@ -40,11 +42,8 @@ condition:
 action:
 - service: switch.turn_on
   target: !input 'light_target'
-- wait_for_trigger:
-    platform: state
-    entity_id: !input 'doorsensor_entity'
-    from: 'on'
-    to: 'off'
+- alias: Wait until the door is closed (returns at once if it already is)
+  wait_template: "{{ is_state(door_sensor, 'off') }}"
 - delay: !input 'door_closed_wait'
 - service: switch.turn_off
   target: !input 'light_target'
