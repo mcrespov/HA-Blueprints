@@ -30,5 +30,5 @@ Blueprint file: [`switchD1-aqara.yaml`](../switchD1-aqara.yaml)
 ## Notes
 
 - The blueprint listens to the `action` attribute of the sensor and reacts to `button_1_*`, `button_2_*` and `button_both_*` values.
-- Newer versions of the Xiaomi Gateway 3 integration may expose the remote differently. If presses are not detected, check the sensor in **Developer tools → States** while pressing a button.
+- Newer versions of the Xiaomi Gateway 3 integration may expose the remote differently. If presses are not detected, check the sensor in **Tools → States** (*Developer tools* before 2026.8) while pressing a button.
 
