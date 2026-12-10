@@ -48,23 +48,35 @@ trigger:
   to: "on"
 
 action:
-  - alias: Repeat the sequence UNTIL the door is closed
+  - alias: While the door stays open, announce it every cooldown period
     repeat:
-      sequence:
-        - delay: !input cooldown 
-        - service: notify.alexa_media
-          data:
-            data:
-                type: tts
-            message: !input announcement_message
-            target: !input speaker_target     
-      until:
+      while:
         - condition: state
           entity_id: !input door_entity
-          state: 'off'
+          state: "on"
+      sequence:
+        - alias: Wait for the cooldown, or stop waiting as soon as the door closes
+          wait_for_trigger:
+            - platform: state
+              entity_id: !input door_entity
+              to: "off"
+          timeout:
+            seconds: !input cooldown
+          continue_on_timeout: true
+        - if:
+            - condition: state
+              entity_id: !input door_entity
+              state: "on"
+          then:
+            - service: notify.alexa_media
+              data:
+                data:
+                  type: tts
+                message: !input announcement_message
+                target: !input speaker_target
   - service: notify.alexa_media
     data:
       data:
-          type: tts
+        type: tts
       message: !input final_message
       target: !input speaker_target
